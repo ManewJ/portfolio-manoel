@@ -18,6 +18,6 @@ export const categorias = [
   },
   {
     nome: 'Ferramentas',
-    itens: ['Git', 'GitHub', 'VS Code'],
+    itens: ['Git', 'GitHub', 'VS Code', 'Vercel', 'Cloudflare'],
   },
 ]
