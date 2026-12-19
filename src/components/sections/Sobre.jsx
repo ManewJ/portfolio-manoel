@@ -24,6 +24,9 @@ function Sobre() {
           Entrega do CrismaApp em equipe, com publicação de APK via EAS
         </span>
         <span className="rounded-2xl border border-(--border) bg-(--code-bg) px-5 py-3.5 text-sm leading-relaxed text-(--text) cursor-default transition-colors duration-200 hover:border-(--accent-border) hover:bg-(--accent-bg)">
+          Criação do Vita Inspirata, site no ar com domínio próprio, do planejamento ao deploy
+        </span>
+        <span className="rounded-2xl border border-(--border) bg-(--code-bg) px-5 py-3.5 text-sm leading-relaxed text-(--text) cursor-default transition-colors duration-200 hover:border-(--accent-border) hover:bg-(--accent-bg)">
           Construção do TrackRun, nascido de um problema real vivido como atleta
         </span>
       </div>
