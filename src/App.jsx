@@ -1,23 +1,22 @@
+import { Route, Routes } from 'react-router-dom'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
-import Hero from './components/sections/Hero'
-import Sobre from './components/sections/Sobre'
-import Tecnologias from './components/sections/Tecnologias'
-import Processo from './components/sections/Processo'
-import Projetos from './components/sections/Projetos'
-import Contato from './components/sections/Contato'
+import { RolagemAutomatica } from './components/layout/RolagemAutomatica'
+import { Home } from './pages/Home'
+import { NaoEncontrada } from './pages/NaoEncontrada'
 
+// Navbar e rodapé aparecem em todas as páginas; o <main> troca conforme a rota.
 function App() {
   return (
     <>
+      <RolagemAutomatica />
       <Navbar />
       <main>
-        <Hero />
-        <Sobre />
-        <Tecnologias />
-        <Processo />
-        <Projetos />
-        <Contato />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          {/* Qualquer endereço que não existe cai na página 404 */}
+          <Route path="*" element={<NaoEncontrada />} />
+        </Routes>
       </main>
       <Footer />
     </>
