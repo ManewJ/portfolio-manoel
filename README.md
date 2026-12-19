@@ -15,9 +15,10 @@ Depois de 9 anos como Personal Trainer, tô migrando de carreira pra desenvolvim
 - **Sobre** — minha trajetória, do treino ao código
 - **Tecnologias** — minha stack organizada por área de atuação
 - **Processo** — timeline animada (alternando lados no desktop), revelada ao rolar a página
-- **Projetos** — cards com status, stack e links (inclusive deste próprio portfólio)
+- **Projetos** — cards com imagem, status e stack; cada um abre uma **página de detalhe** (`/projetos/:slug`) com o problema, o que eu fiz, destaques técnicos, desafios e resultado (inclusive deste próprio portfólio)
 - **Contato** — e-mail, LinkedIn, GitHub, botão de copiar o e-mail e currículo em PDF para baixar
 - **Rodapé** — links de contato e "voltar ao topo"
+- **Rotas** — a navbar e o rodapé funcionam em qualquer página, e endereços que não existem mostram uma página 404
 
 ## ♿ Cuidados de acessibilidade
 
@@ -35,9 +36,10 @@ Depois de 9 anos como Personal Trainer, tô migrando de carreira pra desenvolvim
 | --- | --- |
 | React 19 + Vite | Interface e estrutura do projeto |
 | Tailwind CSS v4 | Estilização utilitária |
+| React Router | Rotas: página inicial, páginas de projeto (`/projetos/:slug`) e página 404 |
 | Intersection Observer (nativo) | Revelação por scroll e seção ativa da navbar, sem dependência externa |
 | SVG + `animateMotion` | Logo animado, sem biblioteca de animação |
-| Vercel | Deploy contínuo a cada merge na `main` e prévia em cada PR |
+| Vercel | Deploy contínuo a cada merge na `main` e prévia em cada PR (o `vercel.json` redireciona todos os endereços para o `index.html`, para as rotas funcionarem ao recarregar a página) |
 | SonarCloud | Análise de qualidade do código em cada PR |
 
 ---
@@ -46,17 +48,19 @@ Depois de 9 anos como Personal Trainer, tô migrando de carreira pra desenvolvim
 
 ```
 src/
-├── assets/              # Imagens (foto de perfil em WebP)
+├── assets/              # Imagens em WebP (foto de perfil e capas dos projetos)
 ├── components/
-│   ├── layout/          # Navbar e Footer
+│   ├── layout/          # Navbar, Footer e RolagemAutomatica (rolagem ao trocar de rota)
 │   ├── sections/        # Uma seção por arquivo (Hero, Sobre, Tecnologias, Processo, Projetos, Contato)
-│   └── ui/              # Peças reutilizáveis: Tag, SectionHeader, LogoAtomo e ícones
+│   └── ui/              # Peças reutilizáveis: Tag, SectionHeader, SeloStatus, LogoAtomo e ícones
 ├── data/                # Conteúdo separado do layout (projetos, tecnologias, processo, navegação, contato)
 ├── hooks/               # useReveal (revelação ao rolar) e useSecaoAtiva (seção ativa da navbar)
-├── App.jsx              # Componente raiz, monta a página em ordem
+├── pages/               # Home, ProjetoDetalhe (/projetos/:slug) e NaoEncontrada (404)
+├── App.jsx              # Componente raiz: navbar, rodapé e as rotas
 ├── index.css            # Estilos globais e variáveis de cor (tema claro e escuro)
 └── main.jsx             # Ponto de entrada da aplicação
 public/                  # Favicon, imagem de compartilhamento e currículo em PDF
+vercel.json              # Redirecionamento das rotas para o index.html
 ```
 
 ---
