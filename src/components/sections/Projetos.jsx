@@ -1,67 +1,62 @@
+import { Link } from 'react-router-dom'
 import { projetos } from '../../data/projetos'
-import { IconeGithub, IconeLinkExterno } from '../ui/icons'
 import { SectionHeader } from '../ui/SectionHeader'
+import { SeloStatus } from '../ui/SeloStatus'
 import { Tag } from '../ui/Tag'
 
 function Projetos() {
   return (
-    <section id="projetos" className="max-w-2xl mx-auto px-6 pt-4 pb-16 sm:pt-8 sm:pb-24 text-left">
+    <section id="projetos" className="max-w-5xl mx-auto px-6 pt-4 pb-16 sm:pt-8 sm:pb-24 text-left">
 
-      <SectionHeader rotulo="Projetos" titulo="Projetos que aplicam a teoria na prática.">
-        Do mobile à web — cada projeto resolve um problema real, com honestidade sobre o que já está pronto e o que ainda está em construção.
-      </SectionHeader>
+      {/* O cabeçalho continua estreito (leitura confortável); só a grade usa a largura toda */}
+      <div className="max-w-2xl">
+        <SectionHeader rotulo="Projetos" titulo="Projetos que aplicam a teoria na prática.">
+          Do mobile à web — cada projeto resolve um problema real, com honestidade sobre o que já está pronto e o que ainda está em construção.
+        </SectionHeader>
+      </div>
 
-      <div className="grid grid-cols-1 gap-6 mt-10">
+      {/* 1 coluna no celular, 2 a partir de sm */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10">
         {projetos.map((projeto) => (
-          <div
-            key={projeto.titulo}
-            className="rounded-2xl border border-(--border) bg-(--code-bg) p-6 shadow-(--shadow)"
+          // O card inteiro é um link: clicar em qualquer parte abre a página do projeto
+          <Link
+            key={projeto.slug}
+            to={`/projetos/${projeto.slug}`}
+            className="group flex flex-col rounded-2xl border border-(--border) bg-(--code-bg) shadow-(--shadow) overflow-hidden transition-all duration-200 hover:border-(--accent-border) hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
-              <h3 className="text-lg font-semibold text-(--text-h)">
-                {projeto.titulo}
-              </h3>
-              <span
-                className={`text-xs font-medium px-2.5 py-1 rounded-full ${
-                  projeto.status === 'Implementado'
-                    ? 'bg-green-500/10 text-green-800 dark:text-green-400 border border-green-500/30'
-                    : 'bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/30'
-                }`}
-              >
-                {projeto.status}
-              </span>
+            {/* aspect-ratio reserva o espaço antes da imagem carregar (evita layout shift) */}
+            <div className="aspect-16/10 border-b border-(--border) bg-(--bg) overflow-hidden">
+              <img
+                src={projeto.imagem}
+                alt={projeto.alt}
+                loading="lazy"
+                className="w-full h-full object-cover object-top"
+              />
             </div>
 
-            <p className="text-base text-(--text) leading-relaxed mb-4">
-              {projeto.descricao}
-            </p>
+            <div className="flex flex-col gap-3 p-5 flex-1">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <h3 className="text-lg font-semibold text-(--text-h)">
+                  {projeto.titulo}
+                </h3>
+                <SeloStatus status={projeto.status} />
+              </div>
 
-            <div className="flex flex-wrap gap-2 mb-4">
-              {projeto.stack.map((tech) => (
-                <Tag key={tech}>{tech}</Tag>
-              ))}
-            </div>
+              <p className="text-base text-(--text) leading-relaxed">
+                {projeto.resumo}
+              </p>
 
-            {/* Links: já nascem "acesos" (cor de destaque + fundo sutil sempre visíveis),
-                menores que as tags de stack (text-xs em vez de text-sm) — isso os
-                diferencia visualmente das tags, que só acendem no hover */}
-            {projeto.links.length > 0 && (
               <div className="flex flex-wrap gap-2">
-                {projeto.links.map((link) => (
-                  <a
-                    key={link.url}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-(--accent-border) bg-(--accent-bg) text-xs font-medium text-(--accent) transition-colors duration-200 hover:bg-(--accent) hover:text-(--bg)"
-                  >
-                    {link.label === 'GitHub' ? <IconeGithub /> : <IconeLinkExterno />}
-                    {link.label === 'GitHub' ? 'Ver código' : link.label}
-                  </a>
+                {projeto.stack.map((tech) => (
+                  <Tag key={tech}>{tech}</Tag>
                 ))}
               </div>
-            )}
-          </div>
+
+              <span className="mt-auto pt-1 text-sm font-medium text-(--accent)">
+                Ver detalhes <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none">→</span>
+              </span>
+            </div>
+          </Link>
         ))}
       </div>
     </section>
