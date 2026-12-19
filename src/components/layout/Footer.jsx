@@ -34,12 +34,15 @@ export function Footer() {
             ))}
           </ul>
 
-          <a
-            href="#inicio"
-            className="text-sm text-(--text) transition-colors duration-200 hover:text-(--accent)"
+          {/* Botão (e não link): sobe para o topo da página em que a pessoa está,
+              seja a inicial ou a de um projeto. A rolagem suave vem do CSS. */}
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0 })}
+            className="text-sm text-(--text) cursor-pointer transition-colors duration-200 hover:text-(--accent)"
           >
             Voltar ao topo ↑
-          </a>
+          </button>
         </div>
       </div>
     </footer>

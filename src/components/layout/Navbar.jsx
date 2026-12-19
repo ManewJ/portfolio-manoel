@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { links } from '../../data/navegacao'
 import { useSecaoAtiva } from '../../hooks/useSecaoAtiva'
 import { LogoAtomo } from '../ui/LogoAtomo'
@@ -39,11 +40,16 @@ function BarraDeProgresso() {
 }
 
 // Barra de navegação fixa no topo (sticky): acompanha a rolagem da página.
-// Os links são âncoras (#id) que levam até cada seção.
+// Os links levam até cada seção da página inicial (/#id). Por serem <Link> do
+// React Router, funcionam também de dentro de outra página, como /projetos/...
 // No celular, os links ficam num menu que abre pelo botão hambúrguer.
 export function Navbar() {
   const [aberto, setAberto] = useState(false)
-  const ativa = useSecaoAtiva(ids)
+  const { pathname } = useLocation()
+  // O pathname avisa o hook quando a página muda, para ele vigiar as seções novas
+  const secaoAtiva = useSecaoAtiva(ids, pathname)
+  // Fora da página inicial (ex.: /projetos/...) nenhum link fica aceso
+  const ativa = pathname === '/' ? secaoAtiva : null
 
   // Com o menu aberto, a tecla Esc fecha. O "ouvinte" só existe enquanto
   // o menu está aberto, e a função de limpeza remove quando ele fecha.
@@ -80,25 +86,25 @@ export function Navbar() {
         aria-label="Principal"
         className="max-w-2xl mx-auto px-6 h-14 flex items-center justify-between"
       >
-        <a
-          href="#inicio"
+        <Link
+          to={{ pathname: '/', hash: '#inicio' }}
           aria-label="Manoel Justino, voltar ao início"
           onClick={fecharMenu}
           className="-ml-3 text-(--accent)"
         >
           <LogoAtomo className="w-24 h-14" />
-        </a>
+        </Link>
 
         <ul className="hidden sm:flex items-center gap-6">
           {links.map((link) => (
             <li key={link.id}>
-              <a
-                href={`#${link.id}`}
+              <Link
+                to={{ pathname: '/', hash: `#${link.id}` }}
                 aria-current={ativa === link.id ? 'location' : undefined}
                 className={linkDesktop(link.id)}
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -136,8 +142,8 @@ export function Navbar() {
           <ul className="max-w-2xl mx-auto px-6 pb-4 flex flex-col">
             {links.map((link) => (
               <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
+                <Link
+                  to={{ pathname: '/', hash: `#${link.id}` }}
                   onClick={fecharMenu}
                   aria-current={ativa === link.id ? 'location' : undefined}
                   className={`block py-3 text-base border-b border-(--border) transition-colors duration-200 hover:text-(--accent) ${
@@ -145,7 +151,7 @@ export function Navbar() {
                   }`}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

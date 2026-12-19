@@ -4,8 +4,10 @@ import { useEffect, useState } from 'react'
 // Usa o Intersection Observer, o mesmo conceito do useReveal.
 //
 // ids: lista com os ids das seções que têm link na navbar.
+// pagina: muda quando a rota muda (o pathname). Aí o hook volta a vigiar as
+// seções, porque elas foram desmontadas e montadas de novo.
 // Retorna o id da seção ativa, ou null quando o topo da página (Hero) está na tela.
-export function useSecaoAtiva(ids) {
+export function useSecaoAtiva(ids, pagina) {
   const [ativa, setAtiva] = useState(null)
 
   useEffect(() => {
@@ -28,7 +30,7 @@ export function useSecaoAtiva(ids) {
     })
 
     return () => observer.disconnect()
-  }, [ids])
+  }, [ids, pagina])
 
   return ativa
 }
